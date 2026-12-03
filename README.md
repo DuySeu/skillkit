@@ -1,77 +1,143 @@
-# Skills Kit: My usefull Agentic Skills for Claude Code, Gemini CLI, Cursor, Copilot & More
+<h1 align="center">Skills Kit</h1>
 
-**The Ultimate Collection of high-performance agentic skills for AI coding assistants — Claude Code, Kiro CLI, Gemini CLI, Codex CLI, Cursor, Copilot & more.**
+<p align="center">
+  <b>40+ agentic skill cài bằng một lệnh, cho Claude Code, Cursor, Codex, Copilot, Kiro, Gemini CLI và 70+ agent khác.</b>
+</p>
 
-## Cài nhanh (khuyên dùng)
+<p align="center">
+  <a href="https://github.com/DuySeu/skillkit/stargazers"><img src="https://img.shields.io/github/stars/DuySeu/skillkit?style=flat" alt="Stars"></a>
+  <a href="https://github.com/DuySeu/skillkit/commits/main"><img src="https://img.shields.io/github/last-commit/DuySeu/skillkit" alt="Last commit"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/DuySeu/skillkit" alt="License: MIT"></a>
+  <img src="https://img.shields.io/badge/skills-40%2B-blue" alt="Skills">
+  <img src="https://img.shields.io/badge/node-%E2%89%A5%2022.20-339933?logo=node.js&logoColor=white" alt="Node >= 22.20">
+</p>
 
-Dùng `skills` [CLI](https://github.com/vercel-labs/skills), hỗ trợ 75+ coding agent (Claude Code, Cursor, Codex, Copilot, Kiro CLI, Gemini CLI…):
-
-```bash
-npx skills add https://github.com/DuySeu/skillkit                       # chọn skill + agent tương tác
-npx skills add https://github.com/DuySeu/skillkit --skill ui-design-pro # cài đúng 1 skill
-npx skills add https://github.com/DuySeu/skillkit --all                 # cài mọi skill cho mọi agent
-npx skills add https://github.com/DuySeu/skillkit -g                    # cài toàn cục (~/.claude/skills)
-npx skills add https://github.com/DuySeu/skillkit -l                    # chỉ xem có skill gì
-```
-
-Mặc định CLI symlink vào thư mục agent (`./.claude/skills`); thêm `--copy` nếu muốn copy hẳn.
-Cập nhật về sau bằng `npx skills update`, gỡ bằng `npx skills remove`.
+<p align="center">
+  <a href="#cài-đặt">Cài đặt</a> ·
+  <a href="#danh-mục-skill">Danh mục skill</a> ·
+  <a href="#cách-dùng">Cách dùng</a> ·
+  <a href="#phát-triển-skill">Phát triển skill</a> ·
+  <a href="#công-cụ-đi-kèm">Công cụ đi kèm</a>
+</p>
 
 ---
 
-Repo này gồm bộ **skills** (trong `skills/`) và các script tiện ích trong `script/`:
+Skills Kit là bộ **skill** (file `SKILL.md` kèm script và tài liệu tham chiếu) giúp trợ lý AI code theo một quy trình có kỷ luật thay vì đoán: lên kế hoạch trước khi code, debug có hệ thống, review trước khi merge, chốt design system trước khi dựng UI.
+Mỗi skill tự kích hoạt dựa trên mô tả của nó, nên sau khi cài bạn chỉ cần làm việc như bình thường. Bộ skill cài qua [`skills` CLI](https://github.com/vercel-labs/skills), nên dùng được với mọi agent mà CLI hỗ trợ.
 
+## Tính năng
 
-| Script | Mục đích |
-| ------ | -------- |
-| [`script/project_setup.sh`](#scriptproject_setupsh--scaffold-project-python--convention) | Tạo khung project Python (core/utils/logging) kèm coding convention vào thư mục hiện tại |
-| [`script/global_link.sh`](#scriptglobal_linksh--sửa-config-toàn-cục-của-agent-ngay-trong-repo) | Symlink config toàn cục của agent (`~/.claude`, `~/.cursor`, …) vào `global/` để sửa ngay trong repo |
+- 🧠 **Quy trình làm việc**: brainstorm → viết plan → thực thi bằng subagent → verify trước khi báo xong
+- 🐞 **Debug & review**: debug có hệ thống, TDD, review code hai chiều (gửi và nhận)
+- 🎨 **Frontend**: chốt palette + token trước khi code UI, audit và thiết kế animation, chọn thư viện UI
+- 📐 **Tài liệu & sơ đồ**: README, proposal, project plan, sơ đồ kiến trúc xuất HTML
+- 🛠️ **Tạo skill / agent**: `skill-creator`, `mcp-builder`, `harness` để tự viết thêm skill
+- ⚡ **Một lệnh cài**: symlink vào thư mục agent, cập nhật bằng `npx skills update`
 
+## Cài đặt
 
-
-
-## Yêu cầu
-
-- `bash`: có sẵn trên macOS/Linux; trên Windows dùng **Git Bash** (đi kèm [Git for Windows](https://git-scm.com/download/win))
-- `python3` (để chạy project sinh ra bởi `project_setup.sh`)
-- `Node.js` **≥ 22.20** (để chạy `npx skills add`; Node cũ hơn sẽ lỗi `does not provide an export named 'glob'`). Kiểm tra bằng `node -v`, nâng cấp qua [nvm](https://github.com/nvm-sh/nvm) (macOS/Linux) hoặc [nvm-windows](https://github.com/nvm-windows/nvm): `nvm install 22 && nvm use 22`
-
-Cấp quyền thực thi lần đầu nếu cần (macOS/Linux):
+**Yêu cầu:** [Node.js](https://nodejs.org) **≥ 22.20**. Node cũ hơn sẽ báo lỗi `does not provide an export named 'glob'`.
 
 ```bash
-chmod +x script/*.sh
+npx skills add https://github.com/DuySeu/skillkit
 ```
 
-
-
-## Dev skill trong repo này
-
-`.claude/skills/` và `.kiro/skills/` ở gốc repo chỉ chứa symlink trỏ ngược vào `skills/`,
-nhờ vậy sửa `SKILL.md` là có hiệu lực ngay mà không cần cài lại. Thêm skill mới thì tạo
-symlink cho nó:
+Lệnh trên hỏi bạn chọn skill nào và cài cho agent nào. Các biến thể thường dùng:
 
 ```bash
-for d in skills/*/; do
+npx skills add https://github.com/DuySeu/skillkit --skill ui-planning   # cài đúng 1 skill
+npx skills add https://github.com/DuySeu/skillkit --all                 # mọi skill, mọi agent phát hiện được
+npx skills add https://github.com/DuySeu/skillkit -g                    # cài toàn cục (~/.claude/skills, ...)
+npx skills add https://github.com/DuySeu/skillkit -l                    # chỉ liệt kê, không cài
+```
+
+Mặc định CLI tạo symlink vào thư mục của agent (ví dụ `./.claude/skills`); thêm `--copy` nếu muốn copy file.
+
+<details>
+<summary>Nâng cấp Node.js</summary>
+
+Kiểm tra bằng `node -v`, rồi nâng cấp qua [nvm](https://github.com/nvm-sh/nvm) (macOS/Linux) hoặc [nvm-windows](https://github.com/coreybutler/nvm-windows):
+
+```bash
+nvm install 22 && nvm use 22
+```
+
+</details>
+
+### Cập nhật và gỡ
+
+```bash
+npx skills update     # kéo bản mới nhất
+npx skills remove     # gỡ skill đã cài
+```
+
+## Cách dùng
+
+Không cần gọi skill thủ công: agent đọc phần `description` của từng skill và tự kích hoạt khi yêu cầu khớp. Ví dụ trong Claude Code:
+
+```text
+> Thêm tính năng export CSV cho trang báo cáo
+  ↳ brainstorming → writing-plans → subagent-driven-development
+
+> Test này fail ngẫu nhiên, tìm nguyên nhân giúp tôi
+  ↳ systematic-debugging
+
+> Chọn màu và typography cho app chat trước khi code
+  ↳ ui-planning  (sinh docs/DESIGN.md + docs/index.css)
+```
+
+Muốn gọi trực tiếp thì gõ tên skill dạng slash command: `/readme-writer`, `/eli5 <chủ đề>`, `/skill-creator`.
+
+## Danh mục skill
+
+Skill được nhóm theo thư mục trong [`skills/`](skills/). Chạy `npx skills add https://github.com/DuySeu/skillkit -l` để xem danh sách đầy đủ kèm mô tả.
+
+| Nhóm | Skill tiêu biểu | Dùng khi |
+| ---- | --------------- | -------- |
+| [`documents/`](skills/documents/) | `brainstorming`, `writing-plans`, `executing-plans`, `subagent-driven-development`, `systematic-debugging`, `test-driven-development`, `requesting-code-review`, `verification-before-completion`, `readme-writer`, `proposal-generator`, `travel-planner`, `eli5` | Lên kế hoạch, thực thi, debug, review, viết tài liệu |
+| [`engineering/`](skills/engineering/) | `archify`, `codebase-onboarding`, `coding-style`, `diagnosing-bugs`, `refactor-structure`, `security-review` | Làm việc trực tiếp với code: đọc hiểu, refactor, bảo mật, vẽ kiến trúc |
+| [`frontend/`](skills/frontend/) | `ui-planning`, `frontend-design`, `minimalist-ui`, `redesign-existing-projects`, `pick-ui-library`, `animate`, `review-animations` | Thiết kế UI, design token, animation |
+| [`creator/`](skills/creator/) | `skill-creator`, `mcp-builder`, `harness`, `evolve`, `claude-md-improver` | Viết skill, MCP server, đội agent và `CLAUDE.md` |
+
+Ngoài skill, thư mục [`agents/`](agents/) chứa vài subagent cho Claude Code (AI engineer, code reviewer, prompt engineer, …). Copy file `.md` vào `~/.claude/agents/` hoặc `.claude/agents/` của project để dùng.
+
+## Phát triển skill
+
+Clone repo rồi làm việc ngay trong đó. `.claude/skills/` và `.kiro/skills/` ở gốc repo chứa symlink trỏ ngược vào `skills/`, nên sửa `SKILL.md` là có hiệu lực ngay mà không cần cài lại.
+
+```bash
+git clone https://github.com/DuySeu/skillkit && cd skillkit
+
+# Tạo symlink cho mọi skill (đổi .claude thành .kiro cho Kiro CLI)
+for d in skills/*/*/; do
   ln -sfn "../../$d" ".claude/skills/$(basename "$d")"
 done
 ```
 
-Đổi `.claude` thành `.kiro` để làm tương tự cho Kiro CLI.
-
-Viết hoặc sửa skill thì dùng skill `skill-creator` (gõ `/skill-creator` trong Claude Code). Trước khi coi skill là xong, chạy validator rồi đối chiếu checklist trong `skills/skill-creator/references/best-practices.md`:
+Viết hoặc sửa skill bằng `/skill-creator`. Trước khi coi skill là xong:
 
 ```bash
-cd skills/skill-creator && python3 -m scripts.quick_validate ../<ten-skill>
+# 1. Validate frontmatter và cấu trúc
+cd skills/creator/skill-creator && python3 -m scripts.quick_validate ../../<nhom>/<ten-skill>
+
+# 2. Đảm bảo CLI thấy đủ skill (số lượng phải khớp số thư mục skill)
+npx skills add . -l
 ```
 
----
+Sau đó đối chiếu checklist trong [`skills/creator/skill-creator/references/best-practices.md`](skills/creator/skill-creator/references/best-practices.md).
 
+> [!IMPORTANT]
+> `description` trong frontmatter **không được** chứa dấu hai chấm theo sau là khoảng trắng nếu chưa đặt cả chuỗi trong dấu nháy. CLI parse nó như YAML và **lặng lẽ bỏ qua** skill lỗi.
 
+## Công cụ đi kèm
 
-## `script/global_link.sh` — sửa config toàn cục của agent ngay trong repo
+### `script/global_link.sh`: sửa config toàn cục của agent ngay trong repo
 
-Tạo symlink từ `global/<agent>/` tới config cấp user của từng agent, để mở và sửa
-chúng ngay trong workspace này:
+Tạo symlink từ `global/<agent>/` tới config cấp user của từng agent, để mở và sửa chúng trong workspace này.
+
+```bash
+bash script/global_link.sh
+```
 
 | Agent  | Nguồn       | Entry được link                                                  |
 | ------ | ----------- | ---------------------------------------------------------------- |
@@ -81,126 +147,45 @@ chúng ngay trong workspace này:
 | codex  | `~/.codex`  | `AGENTS.md` `config.toml` `skills`                               |
 | gemini | `~/.gemini` | `GEMINI.md` `settings.json`                                      |
 
-Script chỉ link entry **đã tồn tại** trong home, không đụng tới file auth, history hay cache.
-Nội dung `global/` bị gitignore vì chứa đường dẫn tuyệt đối riêng của từng máy. Chạy lại
-bao nhiêu lần cũng được.
+Mỗi dòng kết quả là `link` (đã tạo symlink), `keep` (có file thật trùng tên nên bỏ qua) hoặc `skip` (máy không cài agent đó). Script chỉ link entry **đã tồn tại**, không đụng tới file auth, history hay cache, và chạy lại bao nhiêu lần cũng được. Nội dung `global/` bị gitignore vì chứa đường dẫn riêng của từng máy.
 
-> Sửa file trong `global/` là sửa **config thật** trong home: không hiện diff trong repo,
-> và `rg`/`grep` bỏ qua thư mục này nếu không có `--follow`.
+> [!WARNING]
+> Sửa file trong `global/` là sửa **config thật** trong home: không hiện diff trong repo, và `rg`/`grep` bỏ qua thư mục này nếu không có `--follow`.
 
-### Cách chạy
+<details>
+<summary>Chạy trên Windows và các lưu ý khác</summary>
 
-Đứng ở gốc repo, cả 3 hệ điều hành dùng chung một lệnh:
-
-```bash
-bash script/global_link.sh
-```
-
-- **macOS / Linux:** chạy trong Terminal.
-- **Windows:** chạy trong **Git Bash**. Trước lần chạy đầu tiên, bật **Developer Mode**
-  (Settings → System → For developers): Windows chỉ cho tạo symlink khi bật chế độ này
-  hoặc khi chạy Git Bash bằng quyền Administrator. Nếu chưa bật, script dừng và báo lỗi
-  chứ không lặng lẽ copy file.
-- **Windows, từ PowerShell:** gọi đúng bash của Git. Lệnh `bash` không kèm đường dẫn có thể
-  trỏ sang WSL, khi đó `$HOME` là home của Linux chứ không phải `C:\Users\<you>`:
+- **Git Bash:** bật **Developer Mode** (Settings → System → For developers) trước lần chạy đầu, hoặc chạy Git Bash bằng quyền Administrator. Nếu thiếu quyền, script dừng và báo lỗi chứ không lặng lẽ copy file.
+- **PowerShell:** gọi đúng bash của Git. Lệnh `bash` trần có thể trỏ sang WSL, khi đó `$HOME` là home của Linux:
 
   ```powershell
   & "C:\Program Files\Git\bin\bash.exe" script/global_link.sh
   ```
 
-Mỗi dòng kết quả là một trong ba loại: `link` (đã tạo symlink), `keep` (đã có file hoặc thư mục
-thật trùng tên nên bỏ qua), `skip` (máy không cài agent đó).
-
-### Lưu ý
-
-- **Entry chưa có thì không được link.** Ví dụ muốn link `~/.claude/CLAUDE.md` và `~/.claude/skills`
-  khi chúng chưa tồn tại, hãy tạo trước rồi chạy lại:
+- **Entry chưa tồn tại thì không được link.** Tạo trước rồi chạy lại:
 
   ```bash
   mkdir -p ~/.claude/skills && touch ~/.claude/CLAUDE.md
   bash script/global_link.sh
   ```
 
-- **Gặp dòng `keep`** sau khi từng chạy `ln -s` trên Windows lúc chưa bật Developer Mode: đó là
-  bản **copy**, không phải link. Xóa nó trong `global/<agent>/` rồi chạy lại script.
-- **Repo nằm trong OneDrive, Dropbox hoặc iCloud:** dịch vụ sync có thể đi theo symlink và đẩy
-  cả config trong home lên cloud. Nên đặt repo ngoài thư mục sync.
+- **Gặp dòng `keep`** sau khi từng chạy `ln -s` trên Windows lúc chưa bật Developer Mode: đó là bản copy. Xóa nó trong `global/<agent>/` rồi chạy lại.
+- **Repo nằm trong OneDrive, Dropbox hoặc iCloud:** dịch vụ sync có thể đi theo symlink và đẩy config trong home lên cloud. Nên đặt repo ngoài thư mục sync.
 
----
+</details>
 
+### `project/`: template convention cho project Python
 
+[`project/demo/`](project/demo/) và [`project/production/`](project/production/) chứa cặp `coding-conventions.md` + `folder-structure.md` (mỗi step một file trong `core/`, helper trong `utils/`, logging tập trung qua [`project/logging.py`](project/logging.py)). Copy vào `.kiro/steering/` hoặc ghép vào `CLAUDE.md` của project đích để trợ lý tự nạp.
 
-## `script/project_setup.sh` — scaffold project Python + convention
+## Đóng góp
 
-Tạo khung một project Python theo convention dataflow (mỗi step một file trong `core/`,
-helper trong `utils/`, logging tập trung), kèm file convention để trợ lý AI **tự nạp**.
+Issue và pull request đều được chào đón. Với skill mới, hãy chạy bước validate ở [Phát triển skill](#phát-triển-skill) và ghi rõ skill giải quyết vấn đề gì trong mô tả PR.
 
-> Các file được tạo trong **thư mục hiện tại** — script không tạo folder bao ngoài.
-> Chạy `cd` vào thư mục project của bạn trước khi chạy.
+## Ghi công
 
+Một số skill được điều chỉnh từ bộ skill của cộng đồng (ví dụ `skill-creator`, `mcp-builder` từ Anthropic; nhóm planning/debugging theo phong cách *superpowers*). Bản quyền của các phần đó thuộc tác giả gốc.
 
+## License
 
-### Cách chạy
-
-```bash
-cd /duong/dan/project-cua-ban
-/duong/dan/repo/script/project_setup.sh                          # demo + kiro (mặc định)
-/duong/dan/repo/script/project_setup.sh --production             # dùng convention production
-/duong/dan/repo/script/project_setup.sh --claude                 # ghi convention cho Claude Code
-/duong/dan/repo/script/project_setup.sh --production --claude     # kết hợp
-/duong/dan/repo/script/project_setup.sh --force                  # ghi đè file trùng tên
-/duong/dan/repo/script/project_setup.sh --help                   # xem hướng dẫn
-```
-
-
-
-### Cờ
-
-
-| Nhóm     | Cờ                        | Mặc định | Ý nghĩa                                                                |
-| -------- | ------------------------- | -------- | ---------------------------------------------------------------------- |
-| Mode     | `--demo` / `--production` | `--demo` | Chọn bộ convention (gọn cho demo, nghiêm ngặt hơn cho production)      |
-| CLI đích | `--kiro` / `--claude`     | `--kiro` | Nơi ghi convention để trợ lý tự nạp                                    |
-| Ghi đè   | `--force`                 | (tắt)    | Ghi đè file đã tồn tại; nếu không, file đã có đúng path sẽ được bỏ qua |
-
-
-Mỗi nhóm chỉ chọn **một** cờ; truyền cả hai trong cùng nhóm sẽ báo lỗi.
-
-### File được tạo
-
-```
-main.py                 # entry point — điều phối dataflow
-core/__init__.py        # core logic: mỗi file = một step trong workflow
-utils/__init__.py
-utils/log.py            # logging tập trung (level qua LOG_LEVEL, màu theo level)
-.gitignore
-requirements.txt
-README.md
-```
-
-Cộng thêm phần convention tùy CLI đích:
-
-- `--kiro` → `.kiro/steering/coding-conventions.md` + `.kiro/steering/folder-structure.md`
-(Kiro CLI tự nạp mọi file trong `.kiro/steering/`)
-- `--claude` → `CLAUDE.md` ở gốc project
-(Claude Code tự nạp `CLAUDE.md` ở đầu mỗi session)
-
-
-
-### Chạy thử project sinh ra
-
-```bash
-python3 main.py
-# LOG_LEVEL=DEBUG python3 main.py   # đổi mức log
-```
-
-
-
-### Tùy biến template
-
-- Nội dung convention "thật" nằm ở `project/demo/` và `project/production/`
-(mỗi bộ có `coding-conventions.md`, `folder-structure.md`).
-- `project/log.py` là logging dùng chung cho mọi mode/CLI.
-- Các file phụ (`main.py`, `.gitignore`, `README.md`, `requirements.txt`, `__init__.py`)
-được hardcode inline trong `script/project_setup.sh`.
-
+[MIT](LICENSE) © DuySeu
