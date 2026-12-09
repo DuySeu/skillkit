@@ -176,7 +176,7 @@ Mỗi dòng kết quả là `link` (đã tạo symlink), `keep` (có file thật
 
 ### `project/`: template convention cho project Python
 
-[`project/demo/`](project/demo/) và [`project/production/`](project/production/) chứa cặp `coding-conventions.md` + `folder-structure.md` (mỗi step một file trong `core/`, helper trong `utils/`, logging tập trung qua [`project/logging.py`](project/logging.py)). Copy vào `.kiro/steering/` hoặc ghép vào `CLAUDE.md` của project đích để trợ lý tự nạp.
+[`project/demo/`](project/demo/) và [`project/production/`](project/production/) chứa cặp `coding-conventions.md` + `folder-structure.md` (mỗi step một file trong `core/`, helper trong `utils/`, logging tập trung qua [`project/logger.py`](project/logger.py)). Copy vào `.kiro/steering/` hoặc ghép vào `CLAUDE.md` của project đích để trợ lý tự nạp.
 
 ## Đóng góp
 
