@@ -20,7 +20,7 @@ Apply when implementing production code.
 - Do not use `print` for errors — use logging at the appropriate level (WARNING/ERROR).
 
 ## Logging
-- Logging is configured centrally in `utils/log.py`; level read from env (`LOG_LEVEL`).
+- Logging is configured centrally in `utils/logger.py`; level read from env (`LOG_LEVEL`).
 - Every module gets its own logger: `logger = logging.getLogger(__name__)`.
 - Child modules must NOT call `basicConfig`.
 

@@ -89,7 +89,7 @@ After changing option CSS shape or the preview harness, smoke-test from `skills/
 
 ### script/project_setup.sh — template sourcing
 Generated file content comes from two places, which matters when changing what gets scaffolded:
-1. **`project/` templates** (editable files): `project/log.py` is the shared logging module (all modes); `project/demo/` and `project/production/` each hold a `coding-conventions.md` + `folder-structure.md` pair selected by `--demo`/`--production`.
+1. **`project/` templates** (editable files): `project/logger.py` is the shared logging module (all modes), and the same file is copied into the Lab projects `ai-ops`, `guardrail` and `agent-core` (roamly keeps its own variant that reads `core.config`): change it here first; `project/demo/` and `project/production/` each hold a `coding-conventions.md` + `folder-structure.md` pair selected by `--demo`/`--production`.
 2. **Inline heredocs in the script itself**: `main.py`, `.gitignore`, `README.md`, `requirements.txt`, `__init__.py` files.
 
 `{{PROJECT_NAME}}` in any template is replaced with the target directory's basename. The `--kiro`/`--claude` flag decides where conventions land: `--kiro` copies the two convention files into `.kiro/steering/` (Kiro auto-loads that dir); `--claude` strips their YAML frontmatter and concatenates them into a single `CLAUDE.md` at the project root (see `write_claude_md`). Keep the demo and production convention pairs structurally parallel — both are consumed by the same code paths.
@@ -103,4 +103,4 @@ Generated file content comes from two places, which matters when changing what g
 ## Notes
 
 - The README and some docs are in Vietnamese; skill content is in English. Follow the existing language of whichever file you're editing.
-- The scaffolded-project convention (each `core/` file = one workflow step, helpers in `utils/`, centralized logging via `utils/log.py`) is defined in `project/*/folder-structure.md` and `coding-conventions.md` — change those files, not just the README, when evolving the convention.
+- The scaffolded-project convention (each `core/` file = one workflow step, helpers in `utils/`, centralized logging via `utils/logger.py`) is defined in `project/*/folder-structure.md` and `coding-conventions.md` — change those files, not just the README, when evolving the convention.
